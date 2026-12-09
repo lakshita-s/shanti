@@ -1,0 +1,177 @@
+/* book base: two-page spread over a single bg image asset. */
+.book {
+  --book-gap: clamp(10px, 1.2vw, 18px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: url("/book.jpg") center / 120% 120% no-repeat;
+  color: var(--forest);
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(18px, 2.4vw, 32px) clamp(22px, 3.2vw, 44px);
+  gap: var(--book-gap);
+}
+
+.book-page {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(8px, 1.2vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: transparent;
+}
+
+.book-page:first-child {
+  border-right: 0;
+}
+
+.book-page:last-child {
+  background: transparent;
+}
+
+/* panels inside each page */
+
+.book .comic-row {
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+  margin: 0;
+  align-items: stretch;
+}
+
+.book .comic-row > * {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  border: 1px solid #202c1666;
+}
+
+/* disable hover interaction from scroll view. */
+.book .comic-row img:hover,
+.book .comic-row video:hover,
+.book .comic-row video:focus-visible {
+  transform: none;
+  filter: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.book .comic-row img,
+.book .comic-row video {
+  cursor: default;
+  transition: none;
+}
+
+/* poem text styles */
+
+.book-poem {
+  text-align: center;
+  white-space: pre-line;
+  font-size: clamp(0.85rem, 1.4vw, 1.2rem);
+  line-height: 1;
+  margin: 0.8rem auto;
+  max-width: 60ch;
+  flex-shrink: 0;
+}
+
+/* navigation */
+
+.book-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.book-navigation button {
+  background: none;
+  border: 0;
+  padding: 0.5rem;
+}
+
+.book-navigation button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* responsive: stack pages on narrow screens. */
+@media (max-width: 700px) {
+  .book {
+    --book-gap: 1px;
+    grid-template-columns: 1fr;
+    gap: var(--book-gap);
+  }
+
+  .book-page:first-child,
+  .book-page:last-child {
+    background: transparent;
+    border: 0;
+  }
+}
+
+/* final spread spanning two pages. */
+.full-spread {
+  grid-column: 1 / -1;
+  width: calc(100% - var(--book-gap));
+  justify-self: center;
+  aspect-ratio: 2 / 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: clamp(12px, 2vw, 28px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.full-spread video {
+  display: block;
+  width: 100%;
+  flex: 1;
+  height: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.full-spread .book-poem {
+  max-width: none;
+  margin: 0;
+  text-align: center;
+}
+
+.full-spread .spread-bottom {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.full-spread .spread-half {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.spread-half .book-poem {
+  width: 100%;
+  max-width: none;
+  text-align: center;
+  margin: 0.8rem 0;
+}
+
+.spread-half .page-number {
+  position: static;
+  display: block;
+  text-align: left;
+}
+
+.spread-half:last-child .page-number {
+  text-align: right;
+}

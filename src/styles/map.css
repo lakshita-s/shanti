@@ -1,0 +1,34 @@
+.map-view {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.map-image-wrap {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.map-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-height: 94px;
+  min-width: 94px;
+  border: 3px dotted var(--moss);
+  border-radius: 3rem;
+  padding: 0.4rem 0.8rem;
+  background: #dadada09;
+  white-space: nowrap;
+  left: 48.8%;
+  top: 33%;
+}
+.map-hotspot:hover {
+  background: #c2c9a46b;
+  min-height: 98px;
+  min-width: 98px;
+}
