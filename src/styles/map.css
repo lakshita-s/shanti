@@ -32,3 +32,17 @@
   min-height: 98px;
   min-width: 98px;
 }
+
+.map-intro {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  font-size: 20px;
+  padding: 1rem;
+  padding-left: 3rem;
+  /* background: #c2c9a434; */
+  color: #ffffff;
+  /* color: #000000; */
+  text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.915);
+}

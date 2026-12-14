@@ -25,8 +25,7 @@ export default function App() {
         natureAudioRef.current.volume = 0.6;
         await natureAudioRef.current.play();
         setHasStartedNatureAudio(true);
-      } catch {
-      }
+      } catch {}
     }
 
     navigate("comic");
@@ -42,6 +41,7 @@ export default function App() {
         // hidden player: controlled entirely through React events/state.
         aria-hidden="true"
       />
+
       {page !== "map" && (
         <header className="topbar">
           <div className="wordmark-wrap">
@@ -70,9 +70,7 @@ export default function App() {
           )}
 
           {page !== "comic" && (
-            <button onClick={() => navigate("comic")}>
-              ← Back to story
-            </button>
+            <button onClick={() => navigate("comic")}>← Back to story</button>
           )}
         </header>
       )}

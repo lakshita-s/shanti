@@ -15,6 +15,12 @@ export default function MapView({ onEnter }) {
           aria-label="enter story"
           onClick={onEnter}
         />
+        <p className="map-intro">
+          Welcome to Shanti, a speculative world imagined for humanitarian
+          design. Click on the home to begin your exploration.
+        </p>
+        {/* Here, everyday life is built around care: for the land, for
+          one another, and for the systems that sustain a community. */}
       </div>
     </section>
   );
