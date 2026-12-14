@@ -174,12 +174,12 @@ export default function BookView({ spread, setSpread }) {
 
             <div className="spread-bottom">
               <div className="spread-half">
-                <p className="book-poem">BAJAHASDPISAHFIUSOH,</p>
+                <p className="book-poem">On an equal plane, we thrive. Care is the default, intention</p>
                 <span className="page-number">7</span>
               </div>
 
               <div className="spread-half">
-                <p className="book-poem">AKHDGFAKUFHJANSDK.</p>
+                <p className="book-poem">guiding; a peaceful life imbued with prosperity as a result.</p>
                 <span className="page-number">8</span>
               </div>
             </div>
